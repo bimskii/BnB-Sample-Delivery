@@ -1,0 +1,22 @@
+// Label jenis aktivitas (aman untuk client & server, tanpa dependensi Prisma).
+export const ACTIVITY_TYPE_LABELS = {
+  LOGIN: 'Login',
+  LOGIN_FAILED: 'Login Gagal',
+  LOGOUT: 'Logout',
+  CUSTOMER_CREATE: 'Tambah Customer',
+  CUSTOMER_UPDATE: 'Edit Customer',
+  CUSTOMER_ADDRESS_MASTER: 'Ubah Alamat Master',
+  CUSTOMER_ADDRESS_TX: 'Alamat Transaksi',
+  CUSTOMER_ARCHIVE: 'Hapus Customer (Arsip)',
+  CUSTOMER_RESTORE: 'Pulihkan Customer',
+  CUSTOMER_IMPORT: 'Import Customer',
+  SHIPMENT_CREATE: 'Tambah Pengiriman',
+  SHIPMENT_UPDATE: 'Edit Pengiriman',
+  SHIPMENT_DELETE: 'Hapus Pengiriman',
+  USER_CREATE: 'Tambah User',
+  USER_UPDATE: 'Edit User',
+  USER_DELETE: 'Hapus User',
+  USER_PASSWORD_RESET: 'Reset Password',
+  BACKUP_CREATE: 'Buat Backup',
+  BACKUP_RESTORE: 'Restore Database',
+};

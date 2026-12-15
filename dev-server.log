@@ -1,0 +1,23 @@
+
+> bb-sample-delivery@1.0.0 dev
+> next dev
+
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://172.28.80.1:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 4.3s
+ ○ Compiling /login ...
+ ✓ Compiled /login in 7s (582 modules)
+ GET /login 200 in 3918ms
+ ○ Compiling /reports ...
+ ✓ Compiled /customers in 11.1s (762 modules)
+ GET /customers 200 in 11323ms
+ GET /reports 200 in 12461ms
+ ○ Compiling /api/customers ...
+ ✓ Compiled /api/customers in 2s (772 modules)
+ GET /api/customers?page=1&pageSize=10&mode=full 200 in 2903ms
+ GET /api/customers?page=1&pageSize=10&mode=full 200 in 111ms
+[?25h

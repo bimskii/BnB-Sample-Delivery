@@ -1,0 +1,128 @@
+// Prisma schema for B&B SAMPLE DELIVERY
+// Database: SQLite (local file prisma/dev.db)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  fullName     String
+  username     String        @unique
+  passwordHash String
+  role         String        @default("USER") // ADMIN | USER
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sessions     Session[]
+  shipments    Shipment[]
+  activityLogs ActivityLog[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model Customer {
+  id             Int           @id @default(autoincrement())
+  customerName   String
+  normalizedName String        @unique
+  address        String?
+  phoneNumber    String?
+  isArchived     Boolean       @default(false)
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  createdBy      String?
+  updatedBy      String?
+  shipments      Shipment[]
+  logs           CustomerLog[]
+
+  @@index([isArchived])
+}
+
+model CustomerLog {
+  id         Int      @id @default(autoincrement())
+  customerId Int
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  action     String // CREATE | UPDATE_NAME | UPDATE_ADDRESS | UPDATE_PHONE | ARCHIVE | RESTORE | IMPORT
+  oldName    String?
+  newName    String?
+  oldAddress String?
+  newAddress String?
+  oldPhone   String?
+  newPhone   String?
+  changedBy  String?
+  createdAt  DateTime @default(now())
+
+  @@index([customerId])
+}
+
+model Shipment {
+  id                   Int            @id @default(autoincrement())
+  transactionNumber    String         @unique
+  userId               Int
+  user                 User           @relation(fields: [userId], references: [id])
+  customerId           Int
+  customer             Customer       @relation(fields: [customerId], references: [id])
+  shipmentDate         DateTime
+  customerNameSnapshot String
+  addressSnapshot      String
+  phoneSnapshot        String?
+  courier              String // TIKI | FADIL (kode internal; FADIL tampil sebagai "Artasindo")
+  courierService       String? // REGULER | ONS (khusus TIKI)
+  fadilResiNumber      String? // khusus FADIL (Artasindo)
+  itemType             String? // ZIPPER | BENANG | LAINNYA (jenis barang yang dikirim)
+  itemTypeOther        String? // keterangan jenis barang sendiri, khusus LAINNYA
+  recipientName        String
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  items                ShipmentItem[]
+
+  @@index([shipmentDate])
+  @@index([customerId])
+  @@index([userId])
+}
+
+model ShipmentItem {
+  id         Int      @id @default(autoincrement())
+  shipmentId Int
+  shipment   Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  itemName   String
+  createdAt  DateTime @default(now())
+
+  @@index([shipmentId])
+}
+
+model ActivityLog {
+  id           Int      @id @default(autoincrement())
+  userId       Int?
+  user         User?    @relation(fields: [userId], references: [id])
+  activityType String
+  description  String
+  oldValue     String?
+  newValue     String?
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([activityType])
+  @@index([userId])
+}
+
+model TransactionSequence {
+  id   Int    @id @default(autoincrement())
+  date String @unique // YYYY-MM-DD
+  seq  Int    @default(0)
+}
